@@ -1,0 +1,48 @@
+export const moreArticles = [
+  {
+    id: 1,
+    title:
+      "Why Every Frontend Developer Should Learn Browser Internals in 2025",
+    subtitle:
+      "Understanding the engine behind the web is your biggest career upgrade.",
+    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c",
+    publication: "In Bootcamp",
+    author: "Sanjeevani Bhandari",
+    date: "Aug 28, 2025",
+    claps: 256,
+    comments: 4,
+  },
+  {
+    id: 2,
+    title: "Frontend Caching: The Most Underrated Performance Trick",
+    subtitle: "Free Member Link",
+    image: "https://images.unsplash.com/photo-1555949963-aa79dcee981c",
+    publication: "JavaScript in Plain English",
+    author: "Priyen Mehta",
+    date: "Dec 6, 2025",
+    claps: 877,
+    comments: 13,
+  },
+  {
+    id: 3,
+    title: "I Stopped Using Classes in JavaScript (Here’s What I Use Instead)",
+    subtitle: "I used to write classes everywhere.",
+    image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4",
+    publication: "JavaScript in Plain English",
+    author: "Ignatius Sani",
+    date: "Dec 13, 2025",
+    claps: 480,
+    comments: 26,
+  },
+  {
+    id: 4,
+    title: "Why Everyone Is Suddenly Ditching JavaScript Frameworks",
+    subtitle: "A closer look at HTMX, Qwik, and zero-JS rendering.",
+    image: "https://images.unsplash.com/photo-1600267175161-cfaa711b4a81",
+    publication: "Sanjeevani Bhandari",
+    author: "",
+    date: "Jul 29, 2025",
+    claps: "1K",
+    comments: 43,
+  },
+];
