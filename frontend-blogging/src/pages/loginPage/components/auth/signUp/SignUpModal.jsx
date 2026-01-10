@@ -1,7 +1,13 @@
 import { FiX, FiMail } from "react-icons/fi";
 import { FaGoogle, FaFacebookF } from "react-icons/fa";
+import { SIGN_UP_OPTION } from "../../../../../constants/authOptions";
 
-export default function SignUpModal({ open, onClose, onSwitchToSignIn }) {
+export default function SignUpModal({
+  open,
+  onClose,
+  onSwitchToSignIn,
+  setSignUpType,
+}) {
   if (!open) return null;
 
   return (
@@ -26,7 +32,13 @@ export default function SignUpModal({ open, onClose, onSwitchToSignIn }) {
         <div className="space-y-4">
           <AuthButton icon={<FaGoogle />} text="Sign up with Google" />
           <AuthButton icon={<FaFacebookF />} text="Sign up with Facebook" />
-          <AuthButton icon={<FiMail />} text="Sign up with email" />
+          <AuthButton
+            icon={<FiMail />}
+            text="Sign up with email"
+            onClick={() => {
+              setSignUpType(SIGN_UP_OPTION.EMAIL);
+            }}
+          />
         </div>
 
         {/* Switch */}
@@ -48,9 +60,12 @@ export default function SignUpModal({ open, onClose, onSwitchToSignIn }) {
   );
 }
 
-function AuthButton({ icon, text }) {
+function AuthButton({ icon, text, onClick }) {
   return (
-    <button className="flex w-full items-center justify-center gap-3 rounded-full border px-4 py-3 text-sm hover:bg-gray-50">
+    <button
+      onClick={onClick}
+      className="flex w-full items-center justify-center gap-3 rounded-full border px-4 py-3 text-sm hover:bg-gray-50"
+    >
       <span className="text-lg">{icon}</span>
       {text}
     </button>

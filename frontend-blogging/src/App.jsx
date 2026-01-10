@@ -16,14 +16,22 @@ function App() {
 
   return (
     <>
-      {!hideHeaderRoutes.includes(location.pathname) && isLoggedIn && (
-        <Header />
-      )}
       <AnimatePresence mode="wait">
+        {!hideHeaderRoutes.includes(location.pathname) && isLoggedIn && (
+          <Header />
+        )}
         <Routes location={location} key={location.pathname}>
           <Route
             path="/"
             element={isLoggedIn ? <LandingPage /> : <LoginPage />}
+          />
+          <Route
+            path="/:userId"
+            element={
+              <ProtectedRoute isLoggedIn={isLoggedIn}>
+                <LandingPage />
+              </ProtectedRoute>
+            }
           />
           <Route
             path="/read/:id"

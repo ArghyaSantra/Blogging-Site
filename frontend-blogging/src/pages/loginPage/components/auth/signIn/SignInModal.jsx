@@ -1,9 +1,15 @@
 import { useContext } from "react";
 import { FaGoogle, FaFacebookF, FaApple, FaXTwitter } from "react-icons/fa6";
 import { FiMail, FiX } from "react-icons/fi";
-import LoginContext from "../../../../context/LoginContext";
+import LoginContext from "../../../../../context/LoginContext";
+import { SIGN_IN_OPTION } from "../../../../../constants/authOptions";
 
-export default function SignInModal({ open, onClose, onSwitchToSignUp }) {
+export default function SignInModal({
+  open,
+  onClose,
+  onSwitchToSignUp,
+  setSignInType,
+}) {
   const { setIsLoggedIn } = useContext(LoginContext);
   if (!open) return null;
 
@@ -37,7 +43,11 @@ export default function SignInModal({ open, onClose, onSwitchToSignUp }) {
           <AuthButton icon={<FaFacebookF />} text="Sign in with Facebook" />
           <AuthButton icon={<FaApple />} text="Sign in with Apple" />
           <AuthButton icon={<FaXTwitter />} text="Sign in with X" />
-          <AuthButton icon={<FiMail />} text="Sign in with email" />
+          <AuthButton
+            icon={<FiMail />}
+            text="Sign in with email"
+            onClick={() => setSignInType(SIGN_IN_OPTION.EMAIL)}
+          />
         </div>
 
         {/* Footer text */}
